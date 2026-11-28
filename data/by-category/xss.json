@@ -1,5 +1,46 @@
 [
   {
+    "id": "e6782d839f82",
+    "title": "Stored XSS via deletion popup message that leads to privilege escalation",
+    "url": "https://medium.com/@abdalla_M/stored-xss-via-deletion-popup-message-that-leads-to-privilege-escalation-cae98437dadd",
+    "source": {
+      "slug": "medium-tag-bug-bounty",
+      "name": "Medium — #bug-bounty"
+    },
+    "authors": [
+      "AbdallaM"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-11-28T19:40:22.000Z",
+    "added_at": "2026-11-28T21:12:41.862Z",
+    "categories": [
+      "xss",
+      "access-control"
+    ],
+    "severity": "high",
+    "difficulty": "beginner",
+    "summary_en": "A stored XSS vulnerability in a deletion confirmation popup allowed attackers to execute malicious scripts in an administrator's session, leading to privilege escalation.",
+    "summary_ar": null,
+    "lesson": {
+      "cause": "The application implemented inconsistent security controls by escaping (cleaning) user-provided item names in the main dashboard but failing to escape them within the deletion confirmation modal. This allowed a malicious item name, stored in the database, to be rendered as active HTML code when the popup appeared. Because the application shared items across a workspace, a low-privileged user could name an item with a script and wait for an administrator to trigger the popup.",
+      "walkthrough": "RECON\n1. The researcher identified a workspace feature where items are shared among team members.\n2. They observed that while item names appeared as plain text in the main list, the application might handle them differently in other UI components like popups.\n\nDISCOVERY\n3. The researcher created a new item and used a standard XSS payload (a piece of code designed to run in a browser) as the name.\n4. Payload:\n<img src='x' onerror='alert(1)'>\nWhy: This is an HTML image tag with a broken source ('x'). When the browser fails to find the image, it triggers the 'onerror' event, which executes the JavaScript 'alert(1)' (a popup box). This proves code can run.\n5. The researcher noticed the script did not fire in the main list because the application 'escaped' it (turning < into &lt; so the browser doesn't run it).\n6. The researcher then clicked the 'Delete' button for that item to see how the confirmation message handled the name.\n\nEXPLOITATION\n7. The deletion confirmation popup appeared, and the browser immediately executed the 'alert(1)' script.\n8. Why: The popup code took the raw item name from the database and inserted it directly into the HTML of the modal without cleaning it first.\n9. The researcher verified this was 'Stored XSS' (a script saved on the server) by logging out and back in; the script remained active.\n10. The researcher then logged in with a second, independent account to see if the script would run for other users in the same workspace.\n11. When the second user (acting as an admin) tried to delete the item, the script executed in their browser session.\n\nIMPACT\n12. Although the session cookies were protected by 'HttpOnly' (a setting that prevents JavaScript from reading cookies), the researcher realized they could still perform 'Privilege Escalation' (gaining higher permissions).\n13. Why: Since the script runs inside the admin's browser, it can send HTTP requests (instructions sent to a server) to change workspace settings or delete users, and the browser will automatically attach the admin's secret session ID to those requests.",
+      "example": "Imagine a fictional site 'task-manager.example' where users can name projects. An attacker creates a project named: <script>fetch('/admin/delete-user?id=1')</script>. The main dashboard shows the name safely. However, when the Admin clicks 'Archive Project', a popup says 'Are you sure you want to archive <script>fetch('/admin/delete-user?id=1')</script>?'. The browser sees the <script> tag and immediately sends a request to delete user #1 using the Admin's own permissions. The Admin never sees the script; they only see the user disappear.",
+      "takeaway": "Always test 'secondary' locations where user input is displayed, such as confirmation modals, error messages, logs, and email notifications. Developers often remember to secure the primary 'view' page but forget that the same data is fetched and rendered elsewhere. A key signal for this bug is finding an application that uses 'partial' sanitization. Even if cookies are protected by HttpOnly, XSS can still be used to perform 'on-behalf-of' actions, effectively bypassing access controls. Avoid the mistake of assuming a bug is 'Self-XSS' until you check if that data is visible to other users like admins or teammates.",
+      "fix": "The application must apply HTML entity encoding to all user-supplied data before rendering it in any part of the UI, including popups. In a JavaScript environment, instead of using '.innerHTML' (which parses strings as HTML), developers should use '.textContent' (which treats everything as literal text). \n\nExample of fixed code:\n// Vulnerable: element.innerHTML = 'Delete ' + itemName + '?';\n// Secure:\nconst popupText = document.getElementById('confirmation-msg');\npopupText.textContent = `Are you sure you want to delete ${itemName}?`;",
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": "the idea here is: - you can create item or items that been shared with your team or workspace. - the item name itself is escaped but when trying to delete it the deletion confirmation popup displayed the item name without any escaping. - the session is protected from JavaScript calling by using the `HTTP only` flag but, still the attacker can perform actions as the victim because the browser will append the victim session for every request. - to demonstrate the vulnerability I used the following payload as the item name: <img src='x' onerror='alert(1)'> * also because the item name is not clie",
+    "ai_generated": true,
+    "engagement": null,
+    "score": 53
+  },
+  {
     "id": "f4777b2c81b7",
     "title": "When a ‘sandboxed’ result is painted back into the app origin",
     "url": "https://medium.com/@adilburaksen/when-a-sandboxed-result-is-painted-back-into-the-app-origin-08866de6b3f7",

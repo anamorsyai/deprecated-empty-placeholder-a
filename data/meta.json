@@ -1,13 +1,13 @@
 {
-  "lastRun": "2026-11-28T13:30:02.824Z",
-  "totalItems": 345,
+  "lastRun": "2026-11-28T21:13:28.383Z",
+  "totalItems": 347,
   "newItemsThisRun": 2,
   "aiProvider": "custom",
   "aiOkThisRun": 2,
   "aiFallbackThisRun": 0,
-  "aiGeneratedTotal": 299,
+  "aiGeneratedTotal": 301,
   "bySource": {
-    "medium-tag-bug-bounty": 196,
+    "medium-tag-bug-bounty": 198,
     "medium-tag-writeup": 78,
     "infosec-writeups": 6,
     "medium-tag-bugbounty": 4,
@@ -15,12 +15,12 @@
     "pentesterland": 48
   },
   "byCategory": {
+    "xss": 40,
+    "access-control": 155,
+    "other": 62,
     "auth-bypass": 82,
-    "access-control": 154,
-    "other": 61,
     "rce": 41,
     "info-disclosure": 82,
-    "xss": 39,
     "business-logic": 66,
     "race-condition": 9,
     "recon": 12,
