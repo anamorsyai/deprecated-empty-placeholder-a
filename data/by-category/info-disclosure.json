@@ -1,5 +1,47 @@
 [
   {
+    "id": "0b144989ae63",
+    "title": "🎓 IIS Penetration Testing: The Full Checklist That Still Finds Bugs 🎓",
+    "url": "https://medium.com/@cybersecplayground/iis-penetration-testing-the-full-checklist-that-still-finds-bugs-909e06067e72",
+    "source": {
+      "slug": "medium-tag-writeup",
+      "name": "Medium — #bug-bounty-writeup"
+    },
+    "authors": [
+      "Cybersecplayground"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-11-28T18:15:42.000Z",
+    "added_at": "2026-11-29T10:15:02.977Z",
+    "categories": [
+      "access-control",
+      "info-disclosure",
+      "rce"
+    ],
+    "severity": "critical",
+    "difficulty": "intermediate",
+    "summary_en": "This guide details how to exploit Microsoft IIS misconfigurations, including path normalization tricks for authentication bypass, shortname enumeration to find hidden files, and WebDAV for remote code execution.",
+    "summary_ar": null,
+    "lesson": {
+      "cause": "The root cause is a combination of legacy features enabled by default (like 8.3 shortnames), failure to restrict access to sensitive configuration files (web.config), and inconsistencies in how IIS modules normalize (clean up) URL paths compared to how the underlying file system handles them. For example, the authentication module might see one path while the file handler serves another due to characters like '..;/'.",
+      "walkthrough": "RECONNAISSANCE\n1. Identify the server type by checking the HTTP response headers (the metadata sent back by a server).\ncurl -I http://target.com\nWhy: The 'Server' header (e.g., Microsoft-IIS/10.0) confirms the target is running IIS, which has specific known quirks.\n\nDISCOVERY: SHORTNAME ENUMERATION\n2. Test if the server supports legacy 8.3 filenames (short versions of long names).\nhttp://target/web~1.con\nWhy: IIS generates short names like 'web~1.con' for 'web.config'. If the server responds with a 404 (Not Found) vs a 200 (OK), you can guess characters one by one to find hidden files.\n\nDISCOVERY: CONFIGURATION LEAKS\n3. Attempt to download the main configuration file or its backups.\nGET /web.config.bak HTTP/1.1\nWhy: Developers often leave backup files (.bak, .old) in the web root. These files contain 'connection strings' (database credentials) and 'auth rules' (security settings).\n\nEXPLOITATION: AUTHENTICATION BYPASS\n4. Try to access a restricted directory using path normalization tricks.\nGET /Admin..;/ HTTP/1.1\nWhy: The '..;/' sequence tricks the security filter into thinking you are staying in the root directory, but the file handler interprets it as moving up one level into the 'Admin' folder.\n5. Try alternative encodings for the dot character.\nGET /%2e%2e/admin HTTP/1.1\nWhy: '%2e' is the URL-encoded version of a dot (.). Some filters don't decode this before checking permissions, allowing you to 'traverse' (move) into restricted areas.\n\nEXPLOITATION: REMOTE CODE EXECUTION (RCE)\n6. Check if the server allows the 'PUT' method via WebDAV (a protocol for managing files).\nOPTIONS / HTTP/1.1\nWhy: The 'OPTIONS' request asks the server which 'methods' (actions like GET, POST, PUT) are allowed. If 'PUT' is in the 'Allow' header, you can upload files.\n7. Upload a 'web shell' (a script that runs commands) using the PUT method.\nPUT /shell.asp HTTP/1.1\n[Payload: <% response.write(request(\"cmd\")) %>]\nWhy: If WebDAV is misconfigured, you can save a script directly to the server and then visit its URL to execute commands.\n8. If .asp is blocked, try legacy extensions that might still be mapped to the script engine.\nPUT /shell.asa HTTP/1.1\nWhy: IIS sometimes treats '.asa' or '.cer' files as executable scripts even if the main '.asp' extension is restricted.\n\nIMPACT ASSESSMENT\n9. Check the privileges of the user account running the web server.\nwhoami /all\nWhy: If the 'App Pool' (the process running the site) is a 'Domain Admin' or has high privileges, you can take over the entire network.",
+      "example": "Imagine a site 'target.example' that has an admin panel at '/internal/dashboard'. If you try to visit it, you get a '403 Forbidden' error. You send a request to 'target.example/internal/..;/dashboard'. The security module sees '/internal/..;/' and thinks you are requesting the root folder (which is allowed). However, the IIS file handler processes the '..;/' as a command to go up one level and then into 'dashboard', granting you access without a password. Additionally, you find 'target.example/web.config.old' which contains the plaintext password for the site's SQL database.",
+      "takeaway": "When hunting on IIS, always check for legacy 8.3 shortnames and backup extensions (.bak, .old, .temp) for the web.config file. Use tools like 'shortscan' to automate the discovery of hidden files. Always test path normalization quirks like '..;/' or '..%2f' against administrative endpoints. A common mistake is assuming that if '/admin' is blocked, the entire path is secure; often, only the exact string is filtered, not the normalized path.",
+      "fix": "To fix these issues, disable 8.3 shortname generation using the command 'fsutil 8dot3name set 1'. Ensure that 'requestFiltering' in IIS is configured to deny access to all '.config' and backup file extensions. Disable WebDAV if it is not strictly required for business operations. Finally, ensure the application uses 'least privilege' service accounts for its App Pools so that an exploit doesn't lead to a full system takeover.\n\nExample web.config fix to block access:\n<configuration>\n  <system.webServer>\n    <security>\n      <requestFiltering>\n        <fileExtensions>\n          <add fileExtension=\".bak\" allowed=\"false\" />\n          <add fileExtension=\".old\" allowed=\"false\" />\n        </fileExtensions>\n      </requestFiltering>\n    </security>\n  </system.webServer>\n</configuration>",
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": "Welcome to the CyberSec Playground, where we explore ethical hacking, bug bounty, OSINT, penetration testing, and cybersecurity research. Bug Bounty Penetration Testing Iis Bug Bounty Tips Bug Bounty Writeup # 🎓 IIS Penetration Testing: The Full Checklist That Still Finds Bugs 🎓 Image 3: Cybersecplayground Cybersecplayground 4 min read · 13 hours ago [](https://medium.com/m/signin?actionUrl=https%3A%2F%2Fmedium.com%2F_%2Fvote%2Fp%2F909e06067e72&operation=register&redirect=https%3A%2F%2Fmedium.com%2F%40cybersecplayground%2Fiis-penetration-testing-the-full-checklist-that-still-finds-bugs-909e0",
+    "ai_generated": true,
+    "engagement": null,
+    "score": 60
+  },
+  {
     "id": "373aee56b3f6",
     "title": "A Blocklist, a Voice Recorder and a Very Long Title: The $10,633 Google Bug That Could Reveal Any…",
     "url": "https://medium.com/@t4nv1/a-blocklist-a-voice-recorder-and-a-very-long-title-the-10-633-google-bug-that-could-reveal-any-18e10615028b",
