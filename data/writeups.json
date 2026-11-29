@@ -1,5 +1,45 @@
 [
   {
+    "id": "9d6e1b25c90c",
+    "title": "The Mistake That Exposed Thousands of Private Documents",
+    "url": "https://medium.com/@godelian/the-mistake-that-exposed-thousands-of-private-documents-e19cf5368fcb",
+    "source": {
+      "slug": "medium-tag-bug-bounty",
+      "name": "Medium — #bug-bounty"
+    },
+    "authors": [
+      "godelian"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-11-28T21:35:38.000Z",
+    "added_at": "2026-11-29T02:06:24.827Z",
+    "categories": [
+      "other"
+    ],
+    "severity": null,
+    "difficulty": null,
+    "summary_en": "The Mistake That Exposed Thousands of Private Documents",
+    "summary_ar": null,
+    "lesson": {
+      "cause": null,
+      "walkthrough": null,
+      "example": null,
+      "takeaway": null,
+      "fix": null,
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": null,
+    "ai_generated": true,
+    "engagement": null,
+    "score": 40
+  },
+  {
     "id": "e6782d839f82",
     "title": "Stored XSS via deletion popup message that leads to privilege escalation",
     "url": "https://medium.com/@abdalla_M/stored-xss-via-deletion-popup-message-that-leads-to-privilege-escalation-cae98437dadd",
