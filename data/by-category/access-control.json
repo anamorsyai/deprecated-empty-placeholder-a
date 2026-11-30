@@ -1,5 +1,47 @@
 [
   {
+    "id": "64695f59bbda",
+    "title": "TikTok Account Takeover: The One-Click Deeplink Bug",
+    "url": "https://masimshahzad.medium.com/tiktok-account-takeover-the-one-click-deeplink-bug-86709e2ffb45",
+    "source": {
+      "slug": "medium-tag-bug-bounty",
+      "name": "Medium — #bug-bounty"
+    },
+    "authors": [
+      "Muhammad Asim Shahzad"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-11-30T05:04:48.000Z",
+    "added_at": "2026-11-30T09:10:26.508Z",
+    "categories": [
+      "access-control",
+      "business-logic",
+      "other"
+    ],
+    "severity": "high",
+    "difficulty": "intermediate",
+    "summary_en": "A vulnerability in TikTok's Android app allowed attackers to hijack accounts with a single click by bypassing URL filters to load malicious sites into a privileged internal browser.",
+    "summary_ar": null,
+    "lesson": {
+      "cause": "The vulnerability was caused by a flaw in how the app validated 'deeplinks' (special links that open specific app screens). The app used a 'WebView' (a mini-browser inside the app) that was equipped with a 'JavaScript bridge' (a tool allowing websites to execute app-level commands). While TikTok attempted to restrict this bridge to its own domains using a host check, researchers found that adding specific 'parameters' (extra data at the end of a URL) could trick the validation logic, allowing an external attacker's site to gain full access to over 70 sensitive app functions.",
+      "walkthrough": "RECONNAISSANCE\n1. The researcher identified that the TikTok Android app uses a 'WebView' (a mini-browser window inside a mobile app) to display web content.\n2. They discovered a 'JavaScript Bridge' (a connection that lets a website talk to the mobile app's internal code) attached to this WebView, exposing over 70 'methods' (specific commands the app can perform).\nDISCOVERY\n3. The researcher found a 'deeplink' (a special URL that opens a specific part of a mobile app) designed to load a URL into this privileged WebView.\n4. They noted that the app performed a 'host check' (a security test to see if a web address is trusted) to ensure only TikTok's own sites could use the bridge.\n5. They identified a public, verified TikTok link that could be used to forward requests to internal app components.\nEXPLOITATION\n6. The researcher discovered that by adding extra 'query parameters' (extra information added to the end of a URL after a question mark), they could bypass the host check.\n7. They crafted a malicious URL that included the attacker's domain but also contained strings that satisfied the app's flawed validation logic.\n8. When a victim clicks this crafted link, the TikTok app is forced to open the attacker's website inside the high-privilege WebView.\nIMPACT\n9. Once loaded, the attacker's website uses JavaScript to call the 'bridge methods' (app commands).\n10. The attacker calls a method to access the user's 'authentication token' (a digital key that proves a user is logged in).\n11. The attacker uses another bridge method to modify the user's profile data, such as their bio.\n12. The researcher successfully demonstrated a full account takeover by changing a victim's profile information without their password.",
+      "example": "Imagine an app called 'TargetApp' that opens links starting with 'targetapp://open?url='. The app checks if the URL contains 'target.example'. A developer writes code like: if (url.contains('target.example')) { loadInWebView(url); }. An attacker sends a link: 'targetapp://open?url=https://attacker.example/?fake=target.example'. Because the string 'target.example' is present in the 'parameter' (the part after the ?), the check passes. The app loads the attacker's site, which then uses the app's internal 'bridge' to send fake messages from the user's account.",
+      "takeaway": "This case highlights that 'host checks' must be extremely strict; simply checking if a URL 'contains' a trusted string is insufficient because attackers can hide that string in parameters or subdomains. Security researchers should look for 'open redirects' in mobile deeplinks that lead to WebViews, as these often provide a path to sensitive internal functions. A common mistake is trusting a server-side validation that can be manipulated by client-side URL inputs. Always test if adding extra characters, symbols, or parameters to a URL can bypass the app's intended filters.",
+      "fix": "To fix this, developers must use 'exact host matching' instead of partial string checks. The app should parse the URL and verify that the 'host' (the main domain) exactly matches a whitelist of trusted domains. Additionally, the app should re-verify the 'origin' (the security identity of the page) every time a bridge method is called to ensure a page hasn't navigated to an untrusted site after the initial check. \n\nFixed Code Example:\nTRUSTED_HOSTS = ['www.tiktok.com', 'm.tiktok.com']\ndef open_url(url_string):\n  uri = Uri.parse(url_string)\n  if uri.getHost() in TRUSTED_HOSTS:\n    load_with_bridge(uri)\n  else:\n    open_in_external_browser(uri)",
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": "One tapped link could load an attacker’s page inside TikTok’s Android app and hand it 70+ bridge methods. CVE-2022–28799, CVSS 8.3 _AI-assisted: drafted with AI help from public sources, then reviewed and edited. This is an analytical case study of a public disclosure, not my own discovery._ Tap one link on Android and your TikTok account belongs to someone else: private videos made public, messages sent, uploads posted in your name. That was the TikTok account takeover Microsoft researcher Dimitrios Valsamaras reported in early 2022. It affected both Android versions of the app, with over 1.5",
+    "ai_generated": true,
+    "engagement": null,
+    "score": 53
+  },
+  {
     "id": "3f9a95a03ea5",
     "title": "How I Found a Critical Stored XSS on Royco, Proved On-Chain Fund Theft, and Got $0 After 4 Months…",
     "url": "https://medium.com/@w0lf3ense/how-i-found-a-critical-stored-xss-on-royco-proved-on-chain-fund-theft-and-got-0-after-4-months-0369d03bdc64",
