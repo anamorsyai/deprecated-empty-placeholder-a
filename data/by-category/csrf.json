@@ -1,5 +1,46 @@
 [
   {
+    "id": "e15147332cbf",
+    "title": "My First $$ Bounty: An OAuth CSRF Vulnerability",
+    "url": "https://medium.com/@tanjimul_islam/my-first-bounty-an-oauth-csrf-vulnerability-ec918bd3a86d",
+    "source": {
+      "slug": "medium-tag-writeup",
+      "name": "Medium — #bug-bounty-writeup"
+    },
+    "authors": [
+      "Md Tanjimul Islam Sifat"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-11-30T15:04:39.000Z",
+    "added_at": "2026-11-30T22:30:39.013Z",
+    "categories": [
+      "oauth-jwt",
+      "csrf"
+    ],
+    "severity": "high",
+    "difficulty": "beginner",
+    "summary_en": "A Cross-Site Request Forgery (CSRF) vulnerability in the OAuth flow allowed attackers to link their own social accounts to a victim's profile, leading to full account takeover.",
+    "summary_ar": null,
+    "lesson": {
+      "cause": null,
+      "walkthrough": null,
+      "example": "We assume the application 'target.example' allows users to link their Facebook accounts for easy login but fails to use a 'state' parameter—a unique, random secret used to verify that a login request started by a user is the same one being finished.\n\nVulnerable Code Snippet (Server-side):\napp.get('/auth/facebook/callback', (req, res) => {\n  // The app accepts the 'code' (a temporary authorization token) without checking a 'state' token\n  const code = req.query.code;\n  linkAccountToUser(req.user.id, code);\n  res.send('Account linked successfully!');\n});\n\nAttack Request:\nGET /auth/facebook/callback?code=ATTACKER_AUTH_CODE HTTP/1.1\nHost: target.example\nCookie: session=VICTIM_SESSION_ID\n\nWhy it works:\n1. OAuth (a protocol for sharing account access) uses a 'code' (a temporary secret) to link accounts.\n2. The attacker starts the linking process on their own account and captures the 'code' sent by Facebook.\n3. The attacker tricks a logged-in victim into clicking the Attack Request URL (a CSRF or Cross-Site Request Forgery attack, which forces a browser to do something on another site).\n4. Because there is no 'state' parameter (a security token that acts like a one-time password for the request), the server cannot tell that the attacker started this request, not the victim.\n5. The server links the attacker's Facebook account to the victim's profile, allowing the attacker to log in as the victim later.",
+      "takeaway": null,
+      "fix": null,
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": null,
+    "ai_generated": true,
+    "engagement": null,
+    "score": 53
+  },
+  {
     "id": "3260286c4575",
     "title": "How Cross-Site WebSocket Hijacking (CSWSH) Leads to Unauthenticated State Modification",
     "url": "https://medium.com/@t4nv1/how-cross-site-websocket-hijacking-cswsh-leads-to-unauthenticated-state-modification-d0deff2286b4",
