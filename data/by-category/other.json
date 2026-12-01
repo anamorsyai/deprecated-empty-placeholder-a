@@ -1,5 +1,45 @@
 [
   {
+    "id": "6467857d198c",
+    "title": "How I Found a Bug Worth ₹56,000 in Less Than 20 Minutes",
+    "url": "https://medium.com/@Osiris72/how-i-found-a-bug-worth-56-000-in-less-than-20-minutes-c54a19d3eb82",
+    "source": {
+      "slug": "medium-tag-writeup",
+      "name": "Medium — #bug-bounty-writeup"
+    },
+    "authors": [
+      "Osiris72"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-11-30T16:18:54.000Z",
+    "added_at": "2026-12-01T11:08:11.165Z",
+    "categories": [
+      "other"
+    ],
+    "severity": null,
+    "difficulty": null,
+    "summary_en": "How I Found a Bug Worth ₹56,000 in Less Than 20 Minutes",
+    "summary_ar": null,
+    "lesson": {
+      "cause": null,
+      "walkthrough": null,
+      "example": null,
+      "takeaway": null,
+      "fix": null,
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": null,
+    "ai_generated": true,
+    "engagement": null,
+    "score": 40
+  },
+  {
     "id": "64695f59bbda",
     "title": "TikTok Account Takeover: The One-Click Deeplink Bug",
     "url": "https://masimshahzad.medium.com/tiktok-account-takeover-the-one-click-deeplink-bug-86709e2ffb45",

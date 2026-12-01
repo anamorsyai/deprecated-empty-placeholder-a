@@ -1,5 +1,45 @@
 [
   {
+    "id": "061170581c88",
+    "title": "P3 Sensitive Information Disclosure Through Verbose API Error Messages",
+    "url": "https://medium.com/@akashmotkar001/p3-sensitive-information-disclosure-through-verbose-api-error-messages-20235c62d8fb",
+    "source": {
+      "slug": "medium-tag-bug-bounty",
+      "name": "Medium — #bug-bounty"
+    },
+    "authors": [
+      "Akash motkar"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-12-01T06:16:36.000Z",
+    "added_at": "2026-12-01T11:07:56.459Z",
+    "categories": [
+      "info-disclosure"
+    ],
+    "severity": "medium",
+    "difficulty": "beginner",
+    "summary_en": "Verbose API error messages reveal sensitive internal system details, potentially exposing database structures or environment configurations to unauthorized users.",
+    "summary_ar": null,
+    "lesson": {
+      "cause": null,
+      "walkthrough": null,
+      "example": "Suppose you visit https://api.target.example/v1/user/profile?id=123. An API (a way for two computers to talk) uses endpoints (specific web addresses) to share data. If you change the ID to a special character like id=abc', the server might fail to process the request. A vulnerable server returns a 'verbose' (wordy) error: {\"error\": \"Database query failed: SELECT * FROM users WHERE id = 'abc''; Stack trace: /app/models/user.js:45:12\"}. A stack trace is a report showing exactly where the code crashed. This reveals the internal file structure and the exact SQL query (a command used to talk to a database) used by the application, which helps an attacker plan a more serious attack.",
+      "takeaway": null,
+      "fix": null,
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": null,
+    "ai_generated": true,
+    "engagement": null,
+    "score": 47
+  },
+  {
     "id": "0b144989ae63",
     "title": "🎓 IIS Penetration Testing: The Full Checklist That Still Finds Bugs 🎓",
     "url": "https://medium.com/@cybersecplayground/iis-penetration-testing-the-full-checklist-that-still-finds-bugs-909e06067e72",

@@ -1,5 +1,126 @@
 [
   {
+    "id": "9a8346a5f9da",
+    "title": "One Tap, No Password: An Account Takeover Hiding in Three “Allow” Defaults",
+    "url": "https://medium.com/@Blaze29/one-tap-no-password-an-account-takeover-hiding-in-three-allow-defaults-0f10223f5c11",
+    "source": {
+      "slug": "medium-tag-bug-bounty",
+      "name": "Medium — #bug-bounty"
+    },
+    "authors": [
+      "Mamadek"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-12-01T06:45:18.000Z",
+    "added_at": "2026-12-01T11:07:44.800Z",
+    "categories": [
+      "auth-bypass",
+      "access-control"
+    ],
+    "severity": "critical",
+    "difficulty": "intermediate",
+    "summary_en": "A critical account takeover vulnerability leveraging insecure default configurations in mobile deep link handling to bypass authentication.",
+    "summary_ar": null,
+    "lesson": {
+      "cause": null,
+      "walkthrough": null,
+      "example": "Consider a fictional mobile application for 'target.example' that uses Deep Links (specialized URLs designed to open specific pages within a mobile app). The application includes a feature to log users in automatically via a link for convenience.\n\nWe assume the app is configured to listen for the following URL structure:\n`https://target.example/verify?token=SECRET_VALUE` \n\nAn attacker identifies that the application does not verify the origin of this request. They craft a malicious webpage containing a script that automatically triggers this URL on a victim's device:\n`<script>window.location='intent://target.example/verify?token=ATTACKER_TOKEN#Intent;scheme=https;package=com.target.app;end';</script>`\n\nWhen the victim visits the attacker's site, the mobile browser sends an 'Intent' (a message-passing object used to request an action from another app component) to the target app. Because the app 'allows' the token to be processed without checking if the user actually requested the login or if the token belongs to the current device, the attacker can force the victim's app to switch to the attacker's account or hijack the session logic. This works because the developer relied on 'default' behaviors that trust any incoming deep link data as legitimate.",
+      "takeaway": null,
+      "fix": null,
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": null,
+    "ai_generated": true,
+    "engagement": null,
+    "score": 60
+  },
+  {
+    "id": "061170581c88",
+    "title": "P3 Sensitive Information Disclosure Through Verbose API Error Messages",
+    "url": "https://medium.com/@akashmotkar001/p3-sensitive-information-disclosure-through-verbose-api-error-messages-20235c62d8fb",
+    "source": {
+      "slug": "medium-tag-bug-bounty",
+      "name": "Medium — #bug-bounty"
+    },
+    "authors": [
+      "Akash motkar"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-12-01T06:16:36.000Z",
+    "added_at": "2026-12-01T11:07:56.459Z",
+    "categories": [
+      "info-disclosure"
+    ],
+    "severity": "medium",
+    "difficulty": "beginner",
+    "summary_en": "Verbose API error messages reveal sensitive internal system details, potentially exposing database structures or environment configurations to unauthorized users.",
+    "summary_ar": null,
+    "lesson": {
+      "cause": null,
+      "walkthrough": null,
+      "example": "Suppose you visit https://api.target.example/v1/user/profile?id=123. An API (a way for two computers to talk) uses endpoints (specific web addresses) to share data. If you change the ID to a special character like id=abc', the server might fail to process the request. A vulnerable server returns a 'verbose' (wordy) error: {\"error\": \"Database query failed: SELECT * FROM users WHERE id = 'abc''; Stack trace: /app/models/user.js:45:12\"}. A stack trace is a report showing exactly where the code crashed. This reveals the internal file structure and the exact SQL query (a command used to talk to a database) used by the application, which helps an attacker plan a more serious attack.",
+      "takeaway": null,
+      "fix": null,
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": null,
+    "ai_generated": true,
+    "engagement": null,
+    "score": 47
+  },
+  {
+    "id": "6467857d198c",
+    "title": "How I Found a Bug Worth ₹56,000 in Less Than 20 Minutes",
+    "url": "https://medium.com/@Osiris72/how-i-found-a-bug-worth-56-000-in-less-than-20-minutes-c54a19d3eb82",
+    "source": {
+      "slug": "medium-tag-writeup",
+      "name": "Medium — #bug-bounty-writeup"
+    },
+    "authors": [
+      "Osiris72"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-11-30T16:18:54.000Z",
+    "added_at": "2026-12-01T11:08:11.165Z",
+    "categories": [
+      "other"
+    ],
+    "severity": null,
+    "difficulty": null,
+    "summary_en": "How I Found a Bug Worth ₹56,000 in Less Than 20 Minutes",
+    "summary_ar": null,
+    "lesson": {
+      "cause": null,
+      "walkthrough": null,
+      "example": null,
+      "takeaway": null,
+      "fix": null,
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": null,
+    "ai_generated": true,
+    "engagement": null,
+    "score": 40
+  },
+  {
     "id": "e15147332cbf",
     "title": "My First $$ Bounty: An OAuth CSRF Vulnerability",
     "url": "https://medium.com/@tanjimul_islam/my-first-bounty-an-oauth-csrf-vulnerability-ec918bd3a86d",

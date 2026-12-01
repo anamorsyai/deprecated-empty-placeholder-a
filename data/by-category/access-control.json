@@ -1,5 +1,46 @@
 [
   {
+    "id": "9a8346a5f9da",
+    "title": "One Tap, No Password: An Account Takeover Hiding in Three “Allow” Defaults",
+    "url": "https://medium.com/@Blaze29/one-tap-no-password-an-account-takeover-hiding-in-three-allow-defaults-0f10223f5c11",
+    "source": {
+      "slug": "medium-tag-bug-bounty",
+      "name": "Medium — #bug-bounty"
+    },
+    "authors": [
+      "Mamadek"
+    ],
+    "program": null,
+    "platform_slug": "self-disclosed",
+    "bounty_raw": null,
+    "published_at": "2026-12-01T06:45:18.000Z",
+    "added_at": "2026-12-01T11:07:44.800Z",
+    "categories": [
+      "auth-bypass",
+      "access-control"
+    ],
+    "severity": "critical",
+    "difficulty": "intermediate",
+    "summary_en": "A critical account takeover vulnerability leveraging insecure default configurations in mobile deep link handling to bypass authentication.",
+    "summary_ar": null,
+    "lesson": {
+      "cause": null,
+      "walkthrough": null,
+      "example": "Consider a fictional mobile application for 'target.example' that uses Deep Links (specialized URLs designed to open specific pages within a mobile app). The application includes a feature to log users in automatically via a link for convenience.\n\nWe assume the app is configured to listen for the following URL structure:\n`https://target.example/verify?token=SECRET_VALUE` \n\nAn attacker identifies that the application does not verify the origin of this request. They craft a malicious webpage containing a script that automatically triggers this URL on a victim's device:\n`<script>window.location='intent://target.example/verify?token=ATTACKER_TOKEN#Intent;scheme=https;package=com.target.app;end';</script>`\n\nWhen the victim visits the attacker's site, the mobile browser sends an 'Intent' (a message-passing object used to request an action from another app component) to the target app. Because the app 'allows' the token to be processed without checking if the user actually requested the login or if the token belongs to the current device, the attacker can force the victim's app to switch to the attacker's account or hijack the session logic. This works because the developer relied on 'default' behaviors that trust any incoming deep link data as legitimate.",
+      "takeaway": null,
+      "fix": null,
+      "cause_ar": null,
+      "walkthrough_ar": null,
+      "example_ar": null,
+      "takeaway_ar": null,
+      "fix_ar": null
+    },
+    "excerpt": null,
+    "ai_generated": true,
+    "engagement": null,
+    "score": 60
+  },
+  {
     "id": "64695f59bbda",
     "title": "TikTok Account Takeover: The One-Click Deeplink Bug",
     "url": "https://masimshahzad.medium.com/tiktok-account-takeover-the-one-click-deeplink-bug-86709e2ffb45",
